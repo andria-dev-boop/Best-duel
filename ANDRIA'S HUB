@@ -1,0 +1,29 @@
+local gui = Instance.new("ScreenGui")
+gui.Name = "LoadingUI"
+gui.ResetOnSpawn = false
+gui.Parent = game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(1, 0, 1, 0)
+frame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+frame.BackgroundTransparency = 0
+frame.Parent = gui
+
+local textLabel = Instance.new("TextLabel")
+textLabel.Size = UDim2.new(1, 0, 0, 100)
+textLabel.Position = UDim2.new(0, 0, 0.5, -50)
+textLabel.BackgroundTransparency = 1
+textLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+textLabel.TextScaled = true
+textLabel.Font = Enum.Font.GothamBold
+textLabel.Text = "ANDRIA'S HUB"
+textLabel.Parent = frame
+
+local loadingTime = 300 -- 5 minutes in seconds
+local startTime = tick()
+
+while tick() - startTime < loadingTime do
+    wait(1)
+end
+
+gui:Destroy()
